@@ -1,0 +1,1 @@
+importScripts('chess-rules.js','chess-ai.js');self.onmessage=e=>{let {id,fen,level,ms}=e.data;try{self.postMessage({id,...ChessAI.search(ChessRules.parse(fen),level,ms)})}catch(error){self.postMessage({id,error:String(error)})}};
